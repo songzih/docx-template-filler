@@ -1,0 +1,160 @@
+[
+  {
+    "id": "a16a361d-7cf3-42d9-a762-10ce321e503d",
+    "name": "DFCX-CK-016国内差旅费管理办法10-附件4：国内差旅费特殊情况审批表",
+    "fileName": "DFCX-CK-016å½åå·®æè´¹ç®¡çåæ³10-éä»¶4ï¼å½åå·®æè´¹ç¹æ®æåµå®¡æ¹è¡¨.docx",
+    "filePath": "C:\\Users\\song'zi'hao\\WorkBuddy\\2026-06-11-20-47-01\\server\\uploads\\522e098c-6282-4057-823b-e2d749bb20d3.docx",
+    "placeholders": [
+      {
+        "name": "empty_field_001",
+        "type": "empty-brace",
+        "count": 1
+      },
+      {
+        "name": "empty_field_002",
+        "type": "empty-brace",
+        "count": 1
+      },
+      {
+        "name": "empty_field_003",
+        "type": "empty-brace",
+        "count": 1
+      },
+      {
+        "name": "empty_field_004",
+        "type": "empty-brace",
+        "count": 1
+      },
+      {
+        "name": "cell_001",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_002",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_003",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_004",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_005",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_006",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_007",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_008",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_009",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_010",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_011",
+        "type": "empty-cell",
+        "count": 1
+      },
+      {
+        "name": "cell_012",
+        "type": "empty-cell",
+        "count": 1
+      }
+    ],
+    "tableInfo": [
+      {
+        "key": "0",
+        "index": 1,
+        "depth": 1,
+        "parentKey": null,
+        "childKeys": [],
+        "hasNested": false,
+        "placeholderCount": 0,
+        "placeholders": [],
+        "columns": [
+          "列1",
+          "列2",
+          "列3",
+          "列4"
+        ],
+        "rowCount": 3
+      },
+      {
+        "key": "1",
+        "index": 2,
+        "depth": 0,
+        "parentKey": null,
+        "childKeys": [],
+        "hasNested": true,
+        "placeholderCount": 4,
+        "placeholders": [
+          "empty_field_001",
+          "empty_field_002",
+          "empty_field_003",
+          "empty_field_004"
+        ],
+        "columns": [
+          "出差人",
+          "{}",
+          "职务",
+          "{}",
+          "出差日期",
+          "{}"
+        ],
+        "rowCount": 9
+      }
+    ],
+    "uploadTime": "2026-06-24T17:10:01.709Z",
+    "lastUsedTime": null,
+    "useCount": 0,
+    "pinned": false,
+    "warnings": [],
+    "size": 28517,
+    "mergeGroups": [
+      {
+        "id": "merge_1782321008576",
+        "name": "合并字段1",
+        "members": [
+          "cell_001",
+          "cell_002",
+          "cell_003",
+          "cell_004",
+          "cell_005",
+          "cell_006",
+          "cell_007",
+          "cell_008",
+          "cell_009",
+          "cell_010",
+          "cell_011",
+          "cell_012"
+        ]
+      }
+    ],
+    "placeholdersConfirmed": true
+  }
+]

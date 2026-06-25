@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+app/dist/
+
+# Database (contains user data)
+server/data.db
+server/data.db-shm
+server/data.db-wal
+
+# Generated output files
+server/outputs/
+
+# Uploaded templates
+server/uploads/
+
+# WorkBuddy project data
+.workbuddy/
+.codebuddy/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Junk files
+nul
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

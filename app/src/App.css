@@ -1,0 +1,214 @@
+/* 模板填写网站 - 通用样式 */
+
+/* 文档预览区样式 */
+.doc-preview {
+  font-family: 'SimSun', '宋体', 'NSimSun', 'Microsoft YaHei', serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.doc-preview h1, .doc-preview h2, .doc-preview h3,
+.doc-preview h4, .doc-preview h5, .doc-preview h6 {
+  font-family: 'SimHei', '黑体', 'Microsoft YaHei', sans-serif;
+  margin: 12px 0 8px;
+}
+
+.doc-preview h1 { font-size: 22px; text-align: center; }
+.doc-preview h2 { font-size: 18px; }
+.doc-preview h3 { font-size: 16px; }
+
+.doc-preview p {
+  margin: 4px 0;
+  text-indent: 0;
+}
+
+.doc-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.doc-preview table td,
+.doc-preview table th {
+  border: 1px solid #333;
+  padding: 6px 8px;
+  vertical-align: middle;
+  min-width: 40px;
+}
+
+.doc-preview table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.doc-preview table table td,
+.doc-preview table table th {
+  border: 1px solid #999;
+  font-size: 12px;
+  padding: 4px 6px;
+}
+
+.doc-preview .ph-unfilled {
+  display: inline-block;
+  background-color: #FEF3C7;
+  color: #D97706;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-style: italic;
+  border: 1px dashed #F59E0B;
+  font-size: inherit;
+  animation: pulse-ph 2s infinite;
+}
+
+@keyframes pulse-ph {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.doc-preview .ph-filled {
+  background-color: #D1FAE5;
+  border-bottom: 2px solid #10B981;
+  padding: 0 2px;
+}
+
+/* 占位符标记高亮样式 */
+mark.ph-mark {
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: all;
+}
+
+mark.ph-mark:hover {
+  background: #FDE68A !important;
+  box-shadow: 0 0 0 2px #F59E0B;
+}
+
+mark.ph-mark:active {
+  background: #FCD34D !important;
+}
+
+/* 浮动操作按钮动画 */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(4px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-in {
+  animation: fade-in-up 0.15s ease-out;
+}
+
+/* 已填写的占位符 */
+.doc-preview .ph-filled {
+  background-color: #D1FAE5;
+  border-bottom: 2px solid #10B981;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* 聚焦的未填占位符 - 高亮闪烁 */
+.doc-preview .ph-focus {
+  animation: ph-focus-pulse 0.8s ease-in-out infinite;
+  box-shadow: 0 0 0 2px #3B82F6;
+  border-radius: 3px;
+}
+
+@keyframes ph-focus-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px #3B82F6; }
+  50% { box-shadow: 0 0 0 4px #93C5FD; }
+}
+
+/* 校验失败占位符 */
+.doc-preview .ph-error {
+  border-color: #EF4444 !important;
+  background-color: #FEE2E2 !important;
+  animation: ph-error-shake 0.4s ease-in-out;
+}
+
+@keyframes ph-error-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Toast 滑入动画 */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* 全局加载遮罩脉冲 */
+@keyframes pulse-loader {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 模板库置顶卡片顶部条纹 */
+.template-pinned-stripe {
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+}
+
+::selection {
+  background-color: #BFDBFE;
+  color: #1E40AF;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (max-width: 768px) {
+ .doc-preview {
+   font-size: 13px;
+ }
+}
+
+/* 确认对话框缩放动画 */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
