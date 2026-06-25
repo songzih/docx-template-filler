@@ -1,0 +1,28 @@
+# Render 部署配置
+# 部署步骤：
+# 1. 访问 https://dashboard.render.com 并登录
+# 2. 点击 "New +" → "Web Service"
+# 3. 连接 GitHub 仓库 songzih/docx-template-filler
+# 4. 使用以下配置（或直接使用本文件自动部署）
+
+services:
+  - type: web
+    name: docx-template-filler
+    runtime: node
+    plan: free
+    buildCommand: |
+      cd app && npm install && npm run build
+      cd ../server && npm install
+    startCommand: cd server && node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+    # 注意：免费版文件系统是临时的，重启后 SQLite 数据会丢失
+    # 如需数据持久化，请升级到付费版并挂载磁盘，或迁移到 PostgreSQL
+
+# Render 免费版限制：
+# - 每月 750 小时免费额度（足够一个人使用）
+# - 15 分钟无活动后自动休眠，下次访问需等待 30-60 秒唤醒
+# - 文件系统临时，重启后数据丢失（SQLite 数据库）

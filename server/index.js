@@ -13,7 +13,7 @@ const db = require('./db');
 const { generateDocxWithFidelity } = require('./docx-xml-processor');
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 
 // JWT 密钥（生产环境应使用环境变量）
 const JWT_SECRET = process.env.JWT_SECRET || 'template-fill-app-secret-key-2026';
@@ -23,6 +23,16 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(cookieParser());
+
+// ===== 生产环境：服务前端静态文件 =====
+const isProduction = process.env.NODE_ENV === 'production';
+if (isProduction) {
+  const frontendDist = path.join(__dirname, '..', 'app', 'dist');
+  if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+    console.log('Serving frontend from:', frontendDist);
+  }
+}
 
 // ===== 初始化数据库 =====
 db.initDatabase();
@@ -589,6 +599,25 @@ function inferFieldType(name) {
   if (/email|邮箱|mail|e-mail/.test(cn + lower)) return 'email';
   if (/phone|电话|手机|tel|mobile|fax|传真|联系方式/.test(cn + lower)) return 'phone';
   return 'text';
+}
+
+// ===== SPA 回退（生产环境，必须在 app.listen 之前注册）=====
+if (isProduction) {
+  const frontendDist = path.join(__dirname, '..', 'app', 'dist', 'index.html');
+  if (fs.existsSync(frontendDist)) {
+    // 所有非 API 路由返回 index.html（支持前端路由）
+    app.use((req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+        return next();
+      }
+      // 如果请求的是静态文件且存在，express.static 会处理
+      // 这里只处理页面路由
+      res.sendFile(frontendDist, (err) => {
+        if (err) next();
+      });
+    });
+    console.log('SPA fallback enabled for production');
+  }
 }
 
 app.listen(PORT, () => {
